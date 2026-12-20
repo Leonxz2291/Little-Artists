@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Artists Montessori — Daycare &amp; Tiendita</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --primary: #e07a5f;
+      --primary-dark: #c85a3d;
+      --secondary: #3d405b;
+      --sage: #81b29a;
+      --sage-dark: #5c9178;
+      --sand: #f4f1de;
+      --gold: #f2cc8f;
+      --text: #2b2d42;
+      --muted: #6c757d;
+      --border: #e6dfd3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(224, 122, 95, 0.3);
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--secondary);
+    }
+
+    .logo small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .nav-btn.admin-pill {
+      background: #eef6f2;
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .nav-btn.admin-pill.active {
+      background: var(--sage-dark);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, #f4f1de 0%, #fceee9 60%, #eaf4ef 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: #4a4e69;
+    }
+
+    .promo-banner {
+      background: #fff;
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sage { background: var(--sage-dark); }
+    .btn-sage:hover { filter: brightness(0.95); }
+    .btn-sec { background: var(--secondary); }
+    .btn-outline {
+      background: #fff;
+      color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-danger { background: #d64550; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(61, 64, 91, 0.05);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--sand);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--sand);
+      color: var(--secondary);
+    }
+
+    .tag-ok { background: #e3f5ec; color: #2b6e4e; }
+    .tag-warn { background: #fff0d6; color: #9c5b00; }
+    .tag-err { background: #fde2e4; color: #9e2a2b; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #d5ccb9;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .chat-box {
+      height: 310px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #faf7f2;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+
+    .bubble-bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .bubble-user {
+      align-self: flex-end;
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+
+    .info-sheet {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #eef7f2;
+      border: 1px solid var(--sage);
+      display: none;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--sand);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--secondary);
+    }
+
+    .cal-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-badge">LA</div>
+      <div>
+        <h1>Little Artists Montessori</h1>
+        <small>Torreón, Coahuila · Estancia Infantil, Informes &amp; Tiendita</small>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-sec="inicio" onclick="go('inicio')">Inicio e Instalaciones</button>
+      <button class="nav-btn" data-sec="informes" onclick="go('informes')">Informes &amp; IA</button>
+      <button class="nav-btn" data-sec="citas" onclick="go('citas')">Agendar Visita</button>
+      <button class="nav-btn" data-sec="tienda" onclick="go('tienda')">Tiendita Bebés (<span id="cartCount">0</span>)</button>
+      <button class="nav-btn admin-pill" data-sec="calendario" onclick="go('calendario')">Calendario &amp; Pendientes</button>
+      <button class="nav-btn admin-pill" data-sec="admin" onclick="go('admin')">Panel Admin</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- INICIO E INSTALACIONES -->
+    <section id="sec-inicio" class="section active">
+      <div class="hero">
+        <div>
+          <span class="tag tag-ok">Inscripciones Abiertas · Torreón</span>
+          <h2>Un espacio seguro, cálido y diseñado a la medida de tu pequeño</h2>
+          <p>En <strong>Little Artists</strong> acompañamos el desarrollo temprano con ambiente preparado Montessori, alimentación balanceada y atención personalizada.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn" onclick="go('informes')">Pedir costos y promociones</button>
+            <button class="btn btn-sec" onclick="go('citas')">Agendar visita presencial</button>
+          </div>
+        </div>
+        <div class="promo-banner">
+          <strong style="color:var(--primary-dark);">Promoción Vigente del Mes</strong>
+          <ul id="publicPromoList" style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;"></ul>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h3 style="margin:0;">Nuestras Instalaciones</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="galleryFilter" onchange="renderGallery()">
+            <option value="Todas">Todas las áreas</option>
+            <option value="Ambiente Montessori">Ambiente Montessori</option>
+            <option value="Área de Juegos">Área de Juegos</option>
+            <option value="Comedor y Descanso">Comedor y Descanso</option>
+            <option value="Seguridad">Seguridad</option>
+          </select>
+          <button class="btn btn-outline" onclick="togglePhotoUploader()">+ Subir foto</button>
+        </div>
+      </div>
+
+      <div id="photoUploaderBox" class="card" style="display:none;margin-bottom:16px;">
+        <h4 style="margin:0 0 10px;">Agregar foto de instalaciones</h4>
+        <form onsubmit="addFacilityPhoto(event)" class="form-grid">
+          <div class="field">
+            <label>Título del espacio</label>
+            <input id="phTitle" placeholder="Ej. Salón Vida Práctica" required />
+          </div>
+          <div class="field">
+            <label>Área</label>
+            <select id="phArea">
+              <option>Ambiente Montessori</option>
+              <option>Área de Juegos</option>
+              <option>Comedor y Descanso</option>
+              <option>Seguridad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Subir imagen desde dispositivo</label>
+            <input type="file" id="phFile" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>O pegar URL de imagen</label>
+            <input id="phUrl" placeholder="https://..." />
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label>Descripción breve</label>
+            <input id="phDesc" placeholder="Materiales sensoriales y mobiliario a su altura." required />
+          </div>
+          <div>
+            <button class="btn btn-sage" type="submit">Publicar en galería</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="galleryGrid" class="grid-3"></div>
+    </section>
+
+    <!-- INFORMES E IA AUTOMÁTICA -->
+    <section id="sec-informes" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Asistente Virtual Little Artists (IA)</h3>
+          <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">Pregunta sobre horarios, edades, método Montessori, alimentación, seguridad o costos.</p>
+          <div class="quick-chips">
+            <button class="chip" onclick="askPreset('¿Qué horarios manejan?')">Horarios</button>
+            <button class="chip" onclick="askPreset('¿Cuáles son los costos y promociones?')">Costos y promos</button>
+            <button class="chip" onclick="askPreset('¿Qué edades reciben?')">Edades</button>
+            <button class="chip" onclick="askPreset('¿Incluye alimentación?')">Alimentación</button>
+            <button class="chip" onclick="askPreset('¿Cómo trabajan el método Montessori?')">Método Montessori</button>
+          </div>
+          <div class="chat-box" id="aiChat"></div>
+          <form onsubmit="handleChat(event)" style="display:flex;gap:8px;">
+            <input id="chatInput" placeholder="Escribe tu pregunta aquí..." style="flex:1;" required />
+            <button class="btn" type="submit">Preguntar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Solicitar Informes Completos</h3>
+          <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">Deja tus datos y te mostramos al instante nuestra ficha de <strong>costos, horarios y promociones</strong>.</p>
+          <form onsubmit="submitLead(event)" class="form-grid">
+            <div class="field" style="grid-column:1/-1;">
+              <label>Nombre completo de mamá o papá</label>
+              <input id="leadName" required />
+            </div>
+            <div class="field">
+              <label>Teléfono / WhatsApp</label>
+              <input id="leadPhone" placeholder="871..." required />
+            </div>
+            <div class="field">
+              <label>Correo electrónico</label>
+              <input type="email" id="leadEmail" placeholder="correo@ejemplo.com" required />
+            </div>
+            <div class="field">
+              <label>Edad del bebé / niño(a)</label>
+              <input id="leadChildAge" placeholder="Ej. 1 año 4 meses" required />
+            </div>
+            <div class="field">
+              <label>Turno de interés</label>
+              <select id="leadShift">
+                <option>Matutino (7:30 - 14:00)</option>
+                <option>Tiempo Completo (7:30 - 17:30)</option>
+                <option>Vespertino (13:00 - 18:00)</option>
+              </select>
+            </div>
+            <div style="grid-column:1/-1;">
+              <button class="btn btn-sage" type="submit">Ver costos, horarios y promociones</button>
+            </div>
+          </form>
+
+          <div id="infoSheet" class="info-sheet"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAR CITA PRESENCIAL -->
+    <section id="sec-citas" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Agendar Visita Presencial al Daycare</h3>
+          <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">Elige el día y horario deseado para conocer nuestras instalaciones. Te confirmaremos tu cita a la brevedad.</p>
+          <form onsubmit="bookVisit(event)" class="form-grid">
+            <div class="field" style="grid-column:1/-1;">
+              <label>Nombre de mamá / papá</label>
+              <input id="visParent" required />
+            </div>
+            <div class="field">
+              <label>Teléfono / WhatsApp</label>
+              <input id="visPhone" placeholder="871..." required />
+            </div>
+            <div class="field">
+              <label>Correo</label>
+              <input type="email" id="visEmail" required />
+            </div>
+            <div class="field">
+              <label>Nombre y edad del pequeño(a)</label>
+              <input id="visChild" placeholder="Ej. Mateo, 2 años" required />
+            </div>
+            <div class="field">
+              <label>Fecha deseada</label>
+              <input type="date" id="visDate" required />
+            </div>
+            <div class="field">
+              <label>Hora deseada</label>
+              <select id="visTime">
+                <option>09:00</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>12:00</option>
+                <option>15:30</option>
+                <option>16:30</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Comentarios o dudas para la visita</label>
+              <input id="visNotes" placeholder="Opcional" />
+            </div>
+            <div style="grid-column:1/-1;">
+              <button class="btn" type="submit">Solicitar cita presencial</button>
+            </div>
+          </form>
+          <div id="visitFeedback" class="info-sheet"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Horarios de Visitas Guiadas</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">Atendemos recorridos personalizados de lunes a viernes para no interrumpir las siestas ni actividades principales de los niños.</p>
+          <ul style="font-size:0.9rem;padding-left:18px;">
+            <li><strong>Mañanas:</strong> 9:00 am a 12:00 pm</li>
+            <li><strong>Tardes:</strong> 3:30 pm a 5:00 pm</li>
+            <li><strong>Duración aproximada:</strong> 25 - 30 minutos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIENDITA EN LÍNEA BEBÉS -->
+    <section id="sec-tienda" class="section">
+      <div class="grid-2" style="grid-template-columns:2fr 1fr;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;">Tiendita Little Artists — Esenciales para Bebés</h3>
+          </div>
+          <div id="productsGrid" class="grid-3"></div>
+        </div>
+
+        <div class="card" style="height:fit-content;">
+          <h3 style="margin:0 0 10px;">Tu Carrito</h3>
+          <div id="cartItems" style="font-size:0.86rem;margin-bottom:10px;"></div>
+          <div style="font-weight:700;margin-bottom:10px;">Total: <span id="cartTotal">$0 MXN</span></div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Tu nombre</label>
+            <input id="orderName" placeholder="Nombre para entrega" />
+          </div>
+          <button class="btn btn-sage" style="width:100%;justify-content:center;" onclick="checkoutWhatsapp()">Hacer pedido por WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO Y PENDIENTES DEL DAYCARE -->
+    <section id="sec-calendario" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Nuevo Pendiente / Evento del Daycare</h3>
+          <form onsubmit="addTask(event)" class="form-grid">
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" id="taskDate" required />
+            </div>
+            <div class="field">
+              <label>Hora</label>
+              <input type="time" id="taskTime" value="09:00" required />
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Actividad / Pendiente</label>
+              <input id="taskTitle" placeholder="Ej. Revisión carpeta SEP, comprar insumos, menú semanal" required />
+            </div>
+            <div class="field">
+              <label>Área</label>
+              <select id="taskArea">
+                <option>Operación / SEP</option>
+                <option>Compras / Comedor</option>
+                <option>Mantenimiento</option>
+                <option>Reunión Padres</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button class="btn btn-sec" type="submit">Agregar al calendario</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">Agenda Unificada (Citas + Pendientes)</h3>
+            <input type="date" id="calFilterDate" onchange="renderCalendar()" />
+          </div>
+          <div id="unifiedCalendarList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL ADMIN (CONFIRMAR CITAS, PROSPECTOS, EDITAR INFO) -->
+    <section id="sec-admin" class="section">
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 10px;">Gestión de Citas Presenciales (Confirmar / Reprogramar)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha / Hora</th>
+              <th>Papá/Mamá &amp; Pequeño</th>
+              <th>Contacto</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminVisitsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Prospectos que Pidieron Informes</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Contacto</th>
+                <th>Interés</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeadsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Editar Costos, Horarios y Promociones</h3>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Inscripción y Mensualidad (texto que ven al pedir informes)</label>
+            <textarea id="cfgCosts" rows="3"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Horarios</label>
+            <textarea id="cfgHours" rows="2"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Promociones (una por línea)</label>
+            <textarea id="cfgPromos" rows="3"></textarea>
+          </div>
+          <button class="btn btn-sage" onclick="saveSchoolConfig()">Guardar cambios</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const K = {
+      photos: "la_photos_v1",
+      leads: "la_leads_v1",
+      visits: "la_visits_v1",
+      tasks: "la_tasks_v1",
+      products: "la_products_v1",
+      cart: "la_cart_v1",
+      cfg: "la_cfg_v1"
+    };
+
+    const today = () => new Date().toISOString().slice(0, 10);
+    const load = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : structuredClone(fb); } catch { return structuredClone(fb); } };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function seed() {
+      if (!localStorage.getItem(K.cfg)) {
+        save(K.cfg, {
+          whatsapp: "528710000000",
+          costs: "Inscripción anual: $1,800 MXN\nMensualidad Matutino: $3,400 MXN\nMensualidad Tiempo Completo: $4,300 MXN (incluye comida)",
+          hours: "Lunes a Viernes de 7:30 am a 5:30 pm (guardias extendidas disponibles)",
+          promos: [
+            "50% de descuento en inscripción al agendar tu visita esta semana",
+            "10% de descuento en mensualidad para hermanos",
+            "Clase muestra sin costo para bebés de 6 meses a 3 años"
+          ]
+        });
+      }
+      if (!localStorage.getItem(K.photos)) {
+        save(K.photos, [
+          { id: "ph1", title: "Ambiente Montessori", area: "Ambiente Montessori", desc: "Materiales sensoriales y estantería accesible a su estatura.", img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=70" },
+          { id: "ph2", title: "Área de Exploración Motriz", area: "Área de Juegos", desc: "Pisos acolchados y circuitos seguros para gateo y primeros pasos.", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=70" },
+          { id: "ph3", title: "Comedor y Nutrición", area: "Comedor y Descanso", desc: "Menús balanceados supervisados y área tranquila de siesta.", img: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=70" }
+        ]);
+      }
+      if (!localStorage.getItem(K.products)) {
+        save(K.products, [
+          { id: "pr1", name: "Pañales Ecológicos Lavables (Pack 3)", price: 420, tag: "Higiene", img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=70" },
+          { id: "pr2", name: "Toallitas Húmedas Agua Pura (3 paq)", price: 165, tag: "Cuidado diario", img: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=70" },
+          { id: "pr3", name: "Babero Silicón con Recolector", price: 140, tag: "Comedor", img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=70" },
+          { id: "pr4", name: "Termo Antiderrame Montessori", price: 230, tag: "Hidratación", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=70" }
+        ]);
+      }
+      if (!localStorage.getItem(K.visits)) {
+        save(K.visits, [
+          { id: "v1", parent: "Ana Sofía López", phone: "8712345678", email: "ana@mail.com", child: "Emiliano (1 año)", date: today(), time: "10:00", notes: "Interesada en turno completo", status: "Confirmada" }
+        ]);
+      }
+      if (!localStorage.getItem(K.tasks)) {
+        save(K.tasks, [
+          { id: "tk1", date: today(), time: "08:30", title: "Revisión de bitácora y asistencia SEP", area: "Operación / SEP", done: false },
+          { id: "tk2", date: today(), time: "13:00", title: "Validar menú semanal y lista de súper", area: "Compras / Comedor", done: false }
+        ]);
+      }
+      if (!localStorage.getItem(K.leads)) save(K.leads, []);
+      if (!localStorage.getItem(K.cart)) save(K.cart, []);
+    }
+
+    function go(sec) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === `sec-${sec}`));
+      if (sec === "calendario") renderCalendar();
+      if (sec === "admin") renderAdmin();
+    }
+
+    function renderPromos() {
+      const cfg = load(K.cfg, {});
+      document.getElementById("publicPromoList").innerHTML = (cfg.promos || []).map(p => `<li>${p}</li>`).join("");
+    }
+
+    function togglePhotoUploader() {
+      const box = document.getElementById("photoUploaderBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function addFacilityPhoto(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("phFile");
+      const urlVal = document.getElementById("phUrl").value.trim();
+      const finish = (imgSrc) => {
+        const list = load(K.photos, []);
+        list.unshift({
+          id: "ph" + Date.now(),
+          title: document.getElementById("phTitle").value.trim(),
+          area: document.getElementById("phArea").value,
+          desc: document.getElementById("phDesc").value.trim(),
+          img: imgSrc || "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=70"
+        });
+        save(K.photos, list);
+        e.target.reset();
+        togglePhotoUploader();
+        renderGallery();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finish(urlVal);
+      }
+    }
+
+    function renderGallery() {
+      const f = document.getElementById("galleryFilter").value;
+      const list = load(K.photos, []).filter(p => f === "Todas" || p.area === f);
+      document.getElementById("galleryGrid").innerHTML = list.map(p => `
+        <div class="card">
+          <img class="gallery-img" src="${p.img}" alt="${p.title}" />
+          <span class="tag">${p.area}</span>
+          <h4 style="margin:8px 0 4px;">${p.title}</h4>
+          <p style="margin:0;font-size:0.86rem;color:var(--muted);">${p.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function addChatBubble(who, text) {
+      const box = document.getElementById("aiChat");
+      const div = document.createElement("div");
+      div.className = `bubble ${who === "bot" ? "bubble-bot" : "bubble-user"}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function replyAi(q) {
+      const t = q.toLowerCase();
+      const cfg = load(K.cfg, {});
+      if (t.includes("costo") || t.includes("precio") || t.includes("mensualidad") || t.includes("promo")) {
+        return `Aquí tienes nuestros costos y promociones actuales:\n\n${cfg.costs}\n\nPromociones:\n• ${(cfg.promos || []).join("\n• ")}\n\nSi quieres que te enviemos la ficha completa y apartar promoción, llena tus datos en el formulario de la derecha.`;
+      }
+      if (t.includes("horario") || t.includes("hora")) {
+        return `Nuestro horario es:\n${cfg.hours}`;
+      }
+      if (t.includes("edad") || t.includes("meses") || t.includes("años")) {
+        return "Recibimos pequeños desde lactantes (45 días / 6 meses según grupo) hasta preescolar temprano (4 años), organizados por etapas de desarrollo.";
+      }
+      if (t.includes("comida") || t.includes("aliment") || t.includes("menú")) {
+        return "Sí, contamos con menú saludable diseñado para cada etapa (papillas, picados finos y comida completa), cuidando alergias e intolerancias registradas al ingreso.";
+      }
+      if (t.includes("montessori") || t.includes("método")) {
+        return "Trabajamos con ambiente preparado Montessori: materiales sensoriales, autonomía en vida práctica, respeto al ritmo de cada niño y acompañamiento cercano de guías capacitadas.";
+      }
+      if (t.includes("cita") || t.includes("visita") || t.includes("conocer")) {
+        return "Con gusto te recibimos para un recorrido guiado. Ve a la pestaña 'Agendar Visita', elige tu día y hora, y te confirmamos por WhatsApp.";
+      }
+      return "Gracias por escribir a Little Artists Montessori. Podemos ayudarte con costos, horarios, alimentación, método Montessori o agendar una visita presencial. ¿Qué dato te gustaría conocer?";
+    }
+
+    function askPreset(text) {
+      addChatBubble("user", text);
+      addChatBubble("bot", replyAi(text));
+    }
+
+    function handleChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      askPreset(q);
+    }
+
+    function submitLead(e) {
+      e.preventDefault();
+      const lead = {
+        id: "ld" + Date.now(),
+        date: today(),
+        name: document.getElementById("leadName").value.trim(),
+        phone: document.getElementById("leadPhone").value.trim(),
+        email: document.getElementById("leadEmail").value.trim(),
+        childAge: document.getElementById("leadChildAge").value.trim(),
+        shift: document.getElementById("leadShift").value
+      };
+      const leads = load(K.leads, []);
+      leads.unshift(lead);
+      save(K.leads, leads);
+
+      const cfg = load(K.cfg, {});
+      const sheet = document.getElementById("infoSheet");
+      sheet.style.display = "block";
+      sheet.innerHTML = `
+        <strong>¡Gracias ${lead.name}! Aquí tienes nuestra información completa:</strong>
+        <p style="white-space:pre-line;margin:8px 0;"><strong>Costos:</strong>\n${cfg.costs}</p>
+        <p style="margin:6px 0;"><strong>Horarios:</strong> ${cfg.hours}</p>
+        <p style="margin:6px 0;"><strong>Promociones vigentes:</strong></p>
+        <ul style="margin:4px 0 10px;padding-left:18px;">${(cfg.promos || []).map(p => `<li>${p}</li>`).join("")}</ul>
+        <button class="btn" onclick="go('citas')">Agendar mi visita presencial ahora</button>
+      `;
+    }
+
+    function bookVisit(e) {
+      e.preventDefault();
+      const visit = {
+        id: "v" + Date.now(),
+        parent: document.getElementById("visParent").value.trim(),
+        phone: document.getElementById("visPhone").value.trim(),
+        email: document.getElementById("visEmail").value.trim(),
+        child: document.getElementById("visChild").value.trim(),
+        date: document.getElementById("visDate").value,
+        time: document.getElementById("visTime").value,
+        notes: document.getElementById("visNotes").value.trim(),
+        status: "Pendiente"
+      };
+      const visits = load(K.visits, []);
+      visits.unshift(visit);
+      save(K.visits, visits);
+      e.target.reset();
+      document.getElementById("visDate").value = today();
+
+      const fb = document.getElementById("visitFeedback");
+      fb.style.display = "block";
+      fb.innerHTML = `<strong>Solicitud enviada:</strong> Tu visita para el <strong>${visit.date} a las ${visit.time}</strong> quedó registrada como <em>Pendiente de confirmación</em>. Te enviaremos confirmación a tu WhatsApp (${visit.phone}).`;
+    }
+
+    function renderProducts() {
+      const prods = load(K.products, []);
+      document.getElementById("productsGrid").innerHTML = prods.map(p => `
+        <div class="card">
+          <img class="product-img" src="${p.img}" alt="${p.name}" />
+          <span class="tag" style="margin-top:8px;">${p.tag}</span>
+          <h4 style="margin:6px 0 4px;">${p.name}</h4>
+          <div style="font-weight:700;color:var(--primary-dark);margin-bottom:8px;">$${p.price} MXN</div>
+          <button class="btn btn-sec" onclick="addToCart('${p.id}')">Agregar al carrito</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const cart = load(K.cart, []);
+      const found = cart.find(x => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, qty: 1 });
+      save(K.cart, cart);
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      let cart = load(K.cart, []);
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      save(K.cart, cart);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cart = load(K.cart, []);
+      const prods = load(K.products, []);
+      let total = 0;
+      let count = 0;
+      const html = cart.map(c => {
+        const p = prods.find(x => x.id === c.id);
+        if (!p) return "";
+        total += p.price * c.qty;
+        count += c.qty;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span>${p.name} x${c.qty}</span>
+          <span>
+            <button class="chip" onclick="changeQty('${c.id}',-1)">-</button>
+            <button class="chip" onclick="changeQty('${c.id}',1)">+</button>
+          </span>
+        </div>`;
+      }).join("");
+      document.getElementById("cartItems").innerHTML = html || "<span style='color:var(--muted);'>Carrito vacío</span>";
+      document.getElementById("cartTotal").textContent = `$${total} MXN`;
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function checkoutWhatsapp() {
+      const cart = load(K.cart, []);
+      if (!cart.length) return;
+      const prods = load(K.products, []);
+      const buyer = document.getElementById("orderName").value.trim() || "Cliente";
+      let total = 0;
+      const lines = cart.map(c => {
+        const p = prods.find(x => x.id === c.id);
+        total += p.price * c.qty;
+        return `• ${p.name} x${c.qty} ($${p.price * c.qty} MXN)`;
+      });
+      const cfg = load(K.cfg, {});
+      const msg = `Hola Little Artists, soy ${buyer}. Quiero pedir de la tiendita:\n${lines.join("\n")}\nTotal: $${total} MXN`;
+      window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const tasks = load(K.tasks, []);
+      tasks.unshift({
+        id: "tk" + Date.now(),
+        date: document.getElementById("taskDate").value,
+        time: document.getElementById("taskTime").value,
+        title: document.getElementById("taskTitle").value.trim(),
+        area: document.getElementById("taskArea").value,
+        done: false
+      });
+      save(K.tasks, tasks);
+      e.target.reset();
+      document.getElementById("taskDate").value = today();
+      renderCalendar();
+    }
+
+    function toggleTaskDone(id) {
+      const tasks = load(K.tasks, []);
+      const t = tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      save(K.tasks, tasks);
+      renderCalendar();
+    }
+
+    function googleCalUrl(title, date, time, details) {
+      const cleanDate = date.replace(/-/g, "");
+      const [hh, mm] = time.split(":");
+      const start = `${cleanDate}T${hh}${mm}00`;
+      const endH = String(Math.min(23, Number(hh) + 1)).padStart(2, "0");
+      const end = `${cleanDate}T${endH}${mm}00`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}`;
+    }
+
+    function renderCalendar() {
+      const filterD = document.getElementById("calFilterDate").value;
+      const visits = load(K.visits, []).filter(v => v.status !== "Cancelada");
+      const tasks = load(K.tasks, []);
+
+      const items = [
+        ...visits.map(v => ({
+          kind: "visit",
+          id: v.id,
+          date: v.date,
+          time: v.time,
+          title: `Visita Daycare: ${v.parent} (${v.child})`,
+          sub: `Estado: ${v.status} · Tel: ${v.phone}`,
+          done: false
+        })),
+        ...tasks.map(t => ({
+          kind: "task",
+          id: t.id,
+          date: t.date,
+          time: t.time,
+          title: t.title,
+          sub: t.area,
+          done: t.done
+        }))
+      ]
+      .filter(i => !filterD || i.date === filterD)
+      .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      document.getElementById("unifiedCalendarList").innerHTML = items.map(i => `
+        <div class="cal-item" style="${i.done ? "opacity:0.6;" : ""}">
+          <div>
+            <span class="tag ${i.kind === "visit" ? "tag-ok" : "tag-warn"}">${i.kind === "visit" ? "Cita Papás" : "Pendiente"}</span>
+            <strong style="margin-left:6px;${i.done ? "text-decoration:line-through;" : ""}">${i.date} ${i.time} — ${i.title}</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">${i.sub}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${i.kind === "task" ? `<button class="btn btn-outline" onclick="toggleTaskDone('${i.id}')">${i.done ? "Reabrir" : "Listo"}</button>` : ""}
+            <a class="btn btn-sec" target="_blank" href="${googleCalUrl(i.title, i.date, i.time, i.sub)}">+ Google Calendar</a>
+          </div>
+        </div>
+      `).join("") || "<p style='color:var(--muted);'>Sin eventos para esta fecha.</p>";
+    }
+
+    function updateVisitStatus(id, status) {
+      const visits = load(K.visits, []);
+      const v = visits.find(x => x.id === id);
+      if (!v) return;
+      v.status = status;
+      save(K.visits, visits);
+      renderAdmin();
+      renderCalendar();
+    }
+
+    function rescheduleVisit(id) {
+      const visits = load(K.visits, []);
+      const v = visits.find(x => x.id === id);
+      if (!v) return;
+      const newDate = prompt("Nueva fecha (AAAA-MM-DD):", v.date);
+      if (!newDate) return;
+      const newTime = prompt("Nueva hora (HH:MM):", v.time);
+      if (!newTime) return;
+      v.date = newDate;
+      v.time = newTime;
+      v.status = "Confirmada";
+      save(K.visits, visits);
+      renderAdmin();
+      renderCalendar();
+    }
+
+    function renderAdmin() {
+      const visits = load(K.visits, []);
+      document.getElementById("adminVisitsBody").innerHTML = visits.map(v => `
+        <tr>
+          <td><strong>${v.date}</strong><br>${v.time}</td>
+          <td><strong>${v.parent}</strong><br><small>${v.child}</small></td>
+          <td>${v.phone}<br><small>${v.email}</small></td>
+          <td><span class="tag ${v.status === "Confirmada" ? "tag-ok" : v.status === "Cancelada" ? "tag-err" : "tag-warn"}">${v.status}</span></td>
+          <td style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button class="btn btn-sage" onclick="updateVisitStatus('${v.id}','Confirmada')">Confirmar</button>
+            <button class="btn btn-outline" onclick="rescheduleVisit('${v.id}')">Mover hora</button>
+            <button class="btn btn-danger" onclick="updateVisitStatus('${v.id}','Cancelada')">Cancelar</button>
+            <a class="btn" target="_blank" href="https://wa.me/52${v.phone.replace(/\D/g,"")}?text=${encodeURIComponent(`Hola ${v.parent}, confirmamos tu cita en Little Artists Montessori para el ${v.date} a las ${v.time}. ¡Te esperamos!`)}">WhatsApp</a>
+          </td>
+        </tr>
+      `).join("");
+
+      const leads = load(K.leads, []);
+      document.getElementById("adminLeadsBody").innerHTML = leads.map(l => `
+        <tr>
+          <td><strong>${l.name}</strong><br><small>${l.date}</small></td>
+          <td>${l.phone}<br><small>${l.email}</small></td>
+          <td>${l.childAge}<br><small>${l.shift}</small></td>
+        </tr>
+      `).join("") || "<tr><td colspan='3'>Aún no hay solicitudes.</td></tr>";
+
+      const cfg = load(K.cfg, {});
+      document.getElementById("cfgCosts").value = cfg.costs || "";
+      document.getElementById("cfgHours").value = cfg.hours || "";
+      document.getElementById("cfgPromos").value = (cfg.promos || []).join("\n");
+    }
+
+    function saveSchoolConfig() {
+      const cfg = load(K.cfg, {});
+      cfg.costs = document.getElementById("cfgCosts").value.trim();
+      cfg.hours = document.getElementById("cfgHours").value.trim();
+      cfg.promos = document.getElementById("cfgPromos").value.split("\n").map(s => s.trim()).filter(Boolean);
+      save(K.cfg, cfg);
+      renderPromos();
+      alert("Información actualizada.");
+    }
+
+    seed();
+    document.getElementById("visDate").value = today();
+    document.getElementById("taskDate").value = today();
+    renderPromos();
+    renderGallery();
+    renderProducts();
+    renderCart();
+    addChatBubble("bot", "¡Hola! Soy el asistente de Little Artists Montessori. Pregúntame sobre horarios, costos, promociones o agenda tu visita.");
+  </script>
+</body>
+</html>
